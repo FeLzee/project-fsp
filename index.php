@@ -1,3 +1,10 @@
+<?php
+session_start();
+
+if (!isset($_SESSION['user'])) {
+    header("Location: login.php");
+}
+?>
 <!DOCTYPE html>
 <html>
 <head>
@@ -11,5 +18,9 @@
         <li><a href="listdosen.php">Data Dosen</a></li>
         <li><a href="listmahasiswa.php">Data Mahasiswa</a></li>
     </ul>
+    <br>
+    <a href="login.php">
+        <button type="button">Log Out</button>
+    </a>
 </body>
 </html>

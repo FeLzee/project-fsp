@@ -6,6 +6,15 @@
             parent::__construct(); //MEMANGGIL CONSTRUCTOR KONEKSI
         }
 
+        public function getDataLogin($username) {
+            $sql = "SELECT * FROM akun WHERE username = ?";
+            $stmt = $this->con->prepare($sql);
+            $stmt->bind_param("s", $username);
+            $stmt->execute();
+            $result = $stmt->get_result();
+            return $result;
+        }
+
         public function getAllDataDosen(){
             $sql = "SELECT * FROM dosen";
             $stmt = $this->con->prepare($sql);
