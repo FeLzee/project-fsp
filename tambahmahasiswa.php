@@ -10,6 +10,7 @@
     <h2>Tambah Mahasiswa</h2>
     <form method="POST" enctype="multipart/form-data" action="tambahmahasiswa_proses.php">
         NRP : <input type="text" name="nrp" maxlength="9" required><br>
+        Password : <input type="password" name="password" required><br>
         Nama : <input type="text" name="nama" required><br>
         Gender : 
         <select name="gender" required>
@@ -18,7 +19,7 @@
             <option value="Wanita">Wanita</option>
         </select><br>
         Tanggal Lahir : <input type="date" name="tanggal_lahir" required><br>
-        Angkatan : <input type="number" name="angkatan" min="1970" max="2070" required><br>
+        Angkatan : <input type="number" name="angkatan" min="2000" max="2070" required><br>
         
         Foto:
         <div id="box">

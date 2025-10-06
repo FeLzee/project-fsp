@@ -16,6 +16,10 @@ if(isset($_GET['nrp'])){
                 unlink($foto);
             }
         }
+        
+        //SEKALIAN HAPUS DATA AKUN DI TABEL AKUN
+        $hapusAkun = $obj->hapusAkunMahasiswa($nrp);
+
         echo "Data mahasiswa berhasil dihapus.<br><a href='listmahasiswa.php'>Kembali</a>";
     } 
     else {

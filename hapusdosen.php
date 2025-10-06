@@ -16,6 +16,10 @@ if(isset($_GET['npk'])){
                 unlink($foto);
             }
         }
+
+        //SEKALIAN HAPUS DATA AKUN DI TABEL AKUN
+        $hapusAkun = $obj->hapusAkunDosen($npk);
+
         echo "Data dosen berhasil dihapus.<br><a href='listdosen.php'>Kembali</a>";
     } 
     else {

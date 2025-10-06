@@ -41,6 +41,14 @@
             return $stmt;
         }
 
+        public function tambahAkunDosen($hash, $npk) {
+            $sql = "INSERT INTO akun (username, password, npk_dosen, isadmin) VALUES (?,?,?,0)";
+            $stmt = $this->con->prepare($sql);
+            $stmt->bind_param("sss", $npk, $hash, $npk);
+            $stmt->execute();
+            return $stmt;
+        }
+
         public function editDataDosen($npk, $nama, $ext = null) {
             if ($ext !== null) {
                 $sql = "UPDATE dosen SET nama = ?, foto_extension = ? WHERE npk = ?";
@@ -58,6 +66,14 @@
 
         public function hapusDataDosen($npk) {
             $sql = "DELETE FROM dosen WHERE npk = ?";
+            $stmt = $this->con->prepare($sql);
+            $stmt->bind_param("s", $npk);
+            $stmt->execute();
+            return $stmt;
+        }
+
+        public function hapusAkunDosen($npk) {
+            $sql = "DELETE FROM akun WHERE npk_dosen = ?";
             $stmt = $this->con->prepare($sql);
             $stmt->bind_param("s", $npk);
             $stmt->execute();
@@ -90,6 +106,14 @@
             return $stmt;
         }
 
+        public function tambahAkunMahasiswa($username, $hash, $nrp) {
+            $sql = "INSERT INTO akun (username, password, nrp_mahasiswa, isadmin) VALUES (?,?,?,0)";
+            $stmt = $this->con->prepare($sql);
+            $stmt->bind_param("sss", $username, $hash, $nrp);
+            $stmt->execute();
+            return $stmt;
+        }
+
         public function editDataMahasiswa($nrp, $nama, $gender, $tgl, $angkatan, $ext = null) {
             if ($ext !== null) {
                 $sql = "UPDATE mahasiswa SET nama = ?, gender = ?, tanggal_lahir = ?, 
@@ -115,6 +139,13 @@
             return $stmt;
         }
 
+        public function hapusAkunMahasiswa($nrp) {
+            $sql = "DELETE FROM akun WHERE nrp_mahasiswa = ?";
+            $stmt = $this->con->prepare($sql);
+            $stmt->bind_param("s", $nrp);
+            $stmt->execute();
+            return $stmt;
+        }
 
 
         public function closeCon() {

@@ -2,6 +2,7 @@
 require_once("database.php");
 
 $npk   = $_POST['npk'];
+$password = $_POST['password'];
 $nama  = $_POST['nama'];
 $ext = "";
 
@@ -24,6 +25,15 @@ if ($tambahData) {
     } 
     else {
         echo "Tambah Data Gagal.";
+}
+
+$hash = password_hash($password, PASSWORD_DEFAULT);
+$tambahAkun = $obj->tambahAkunDosen($hash, $npk);
+
+if ($tambahAkun) {
+    echo "<br>Tambah Akun Sukses.";
+} else {
+    echo "<br>Gagal membuat akun.";
 }
 
 $obj->closeCon();
