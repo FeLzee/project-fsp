@@ -27,8 +27,8 @@ if ($tambahData) {
         echo "Tambah Data Gagal.";
 }
 
-$hash = password_hash($password, PASSWORD_DEFAULT);
-$tambahAkun = $obj->tambahAkunDosen($hash, $npk);
+//$hash = password_hash($password, PASSWORD_DEFAULT);
+$tambahAkun = $obj->tambahAkunDosen($password, $npk);
 
 if ($tambahAkun) {
     echo "<br>Tambah Akun Sukses.";

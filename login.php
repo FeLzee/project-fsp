@@ -21,21 +21,13 @@
             $result = $obj->getDataLogin($username);
 
             if ($row = $result->fetch_assoc()){
-                $hash_password = $row['password'];
-                $is_sesuai = password_verify($password, $hash_password);
+                $_SESSION['user'] = $row['username'];
 
-                if ($is_sesuai){
-                    $_SESSION['user'] = $row['username'];
-
-                    if ($row['isadmin'] == 1) {
+                if ($row['isadmin'] == 1) {
                         header("Location: index.php");
-                    } 
-                    else {
-                        header("Location: home.php");
-                    }
                 } 
                 else {
-                    echo "Password salah!";
+                        header("Location: home.php");
                 }
             } 
             else {

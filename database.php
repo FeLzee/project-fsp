@@ -15,6 +15,14 @@
             return $result;
         }
 
+        public function updatePassword($username, $newPassword) {
+            $sql = "UPDATE akun SET password = ? WHERE username = ?";
+            $stmt = $this->con->prepare($sql);
+            $stmt->bind_param("ss", $newPassword, $username);
+            $result = $stmt->execute();
+            return $result;
+        }
+
         public function getAllDataDosen(){
             $sql = "SELECT * FROM dosen";
             $stmt = $this->con->prepare($sql);
