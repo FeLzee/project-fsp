@@ -20,14 +20,19 @@
 
             $result = $obj->getDataLogin($username);
 
-            if ($row = $result->fetch_assoc()){
-                $_SESSION['user'] = $row['username'];
+            if ($row = $result->fetch_assoc()) {
+                
+                if (password_verify($password, $row['password'])) {
+                    $_SESSION['user'] = $row['username'];
 
-                if ($row['isadmin'] == 1) {
+                    if ($row['isadmin'] == 1) {
                         header("Location: index.php");
+                    } else {
+                        header("Location: home.php");
+                    }
                 } 
                 else {
-                        header("Location: home.php");
+                    echo "Password salah!";
                 }
             } 
             else {
