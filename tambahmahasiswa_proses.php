@@ -31,8 +31,8 @@ else {
 }
 
 $username = "s$nrp";
-//$hash = password_hash($password, PASSWORD_DEFAULT);
-$tambahAkun = $obj->tambahAkunMahasiswa($username, $password, $nrp);
+$hash = password_hash($password, PASSWORD_DEFAULT);
+$tambahAkun = $obj->tambahAkunMahasiswa($username, $hash, $nrp);
 
 if ($tambahAkun) {
     echo "<br>Tambah Akun Sukses.";

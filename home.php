@@ -30,15 +30,18 @@
             if (!$row) {
                 echo "Data user tidak ditemukan!";
             } 
-            elseif ($lama !== $row['password']) {
-                echo "Password lama salah!";
+            elseif (!password_verify($lama, $row['password'])) { 
+                echo "Password lama salah!"; //pw verify buat baca pw yang di hash di db
             } 
             elseif ($baru !== $confirm) {
-                echo "Password tidak sama dengan password baru!";
+                echo "Confirm Password tidak sama dengan password baru!";
             } 
             else {
-                if ($obj->updatePassword($username, $baru)) {
-                    echo "Password berhasil diubah!";
+                $hash = password_hash($baru, PASSWORD_DEFAULT);
+
+                if ($obj->updatePassword($username, $hash)) {
+                    session_destroy();
+                    header("Location: login.php?Password-berhasil-diubah");
                 } 
                 else {
                     echo "Password gagal diubah!";
