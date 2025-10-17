@@ -23,7 +23,16 @@
             return $result;
         }
 
-        public function getAllDataDosen(){
+        public function getAllDataDosen($starter, $limiter){
+            $sql = "SELECT * FROM dosen limit ?, ?";
+            $stmt = $this->con->prepare($sql);
+            $stmt->bind_param("ii", $starter, $limiter);
+            $stmt->execute();
+            $result = $stmt->get_result();
+
+            return $result;
+        }
+        public function getAllDataDosens(){
             $sql = "SELECT * FROM dosen";
             $stmt = $this->con->prepare($sql);
             $stmt->execute();
@@ -88,7 +97,17 @@
             return $stmt;
         }
 
-        public function getAllDataMahasiswa(){
+        public function getAllDataMahasiswa($starter, $limiter){
+            $sql = "SELECT * FROM mahasiswa limit ?, ?";
+            $stmt = $this->con->prepare($sql);
+            $stmt->bind_param("ii", $starter, $limiter);
+            $stmt->execute();
+            $result = $stmt->get_result();
+
+            return $result;
+        }
+
+        public function getAllDataMahasiswas(){
             $sql = "SELECT * FROM mahasiswa";
             $stmt = $this->con->prepare($sql);
             $stmt->execute();
@@ -96,6 +115,7 @@
 
             return $result;
         }
+
 
         public function getDataMahasiswa($nrp) {
             $sql = "SELECT * FROM mahasiswa WHERE nrp = ?";

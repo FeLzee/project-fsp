@@ -17,12 +17,17 @@
         die("NPK tidak ditemukan!");
     }
 
+   $fotoPath = "dosen/" . $dosen['npk'] . "." . $dosen['foto_extension'];
+
+
     echo "<h2>Form Edit Dosen</h2>";
 
     echo "<form method='POST' action='editdosen_proses.php' enctype='multipart/form-data'>";
     echo "    <input type='hidden' name='npk' value='".$dosen['npk']."'><br>";
     echo "    Nama : <input type='text' name='nama' value='".$dosen['nama']."' required><br>";
-    echo "    Foto : <input type='file' name='foto'><br><br>";
+    echo "    Foto : <input type='file' name='foto' accept='image/*' ><br><br>";
+    echo "    <br>Preview Foto Saat Ini: $fotoPath<br>";
+     echo "    <img id='preview' src='" . $fotoPath . "' width='150' '><br><br>";
     echo "    <input type='submit' name='submit' value='Simpan'>";
     echo "</form>";
 
