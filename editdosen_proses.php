@@ -23,11 +23,12 @@
 
     $stmt = $obj->editDataDosen($npk, $nama, $ext);
 
-    if ($stmt->affected_rows > 0) {
-        echo "Edit Data Dosen dgn NPK <$npk> Sukses.";
-    } else {
-        echo "Edit Data Dosen dgn NPK <$npk> Gagal.";
-    }
+if ($stmt) {
+    echo "Edit Data Dosen dgn NPK <$npk> Sukses.";
+} else {
+    echo "Edit Data Dosen dgn NPK <$npk> Gagal.";
+}
+
 
     $obj->closeCon();
     ?>

@@ -98,7 +98,7 @@ echo "<a href= listdosen.php?page=$totalpage&cbPage=$perpage>last</a> ";
             echo "<tr>";
             echo "<td>$npk</td>";
             echo "<td>$nama</td>";
-            echo "<td><img src='$foto' width='60'></td>";
+            echo "<td><img src='$foto'".time()." width='60'></td>";
             echo "<td>
                     <a href='editdosen.php?npk=$npk'>Edit</a> | 
                     <a href='hapusdosen.php?npk=$npk'>Hapus</a></td>";

@@ -111,7 +111,7 @@ echo "<a href= listmahasiswa.php?page=$totalpage&cbPage=$perpage>last</a> ";
             echo "<td>$angkatan</td>";
             echo "<td>";
             if(!empty($ext)) {
-                echo "<img src='$foto' width='60'>";
+                echo "<img src='$foto'".time()." width='60'>";
             }
             echo "</td>";
             echo "<td>
