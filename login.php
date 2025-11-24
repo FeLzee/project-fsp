@@ -27,8 +27,12 @@
 
                     if ($row['isadmin'] == 1) {
                         header("Location: index.php");
-                    } else {
-                        header("Location: home.php");
+                    }
+                    else if ($row['npk_dosen'] != null) {
+                        header("Location: home_dosen.php");
+                    }
+                    else {
+                        header("Location: home_mhs.php");
                     }
                 } 
                 else {

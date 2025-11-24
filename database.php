@@ -175,6 +175,51 @@
             return $stmt;
         }
 
+        public function generateKodeGrup() {
+            do {
+                // Generate kode 6 karakter
+                $kode = substr(str_shuffle("ABCDEFGHIJKLMNOPQRSTUVWXYZ1234567890"), 0, 6);
+
+                // Cek apakah kode sudah ada
+                $sql = "SELECT kode_pendaftaran FROM grup WHERE kode_pendaftaran = ?";
+                $stmt = $this->con->prepare($sql);
+                $stmt->bind_param("s", $kode);
+                $stmt->execute();
+                $stmt->store_result();
+
+                $sudahada = $stmt->num_rows > 0;
+            } 
+            while ($sudahada);
+
+            return $kode;
+        }
+
+        public function tambahGrup($nama, $deskripsi, $jenis, $username) {
+            $sql = "INSERT INTO grup (username_pembuat, nama, deskripsi, tanggal_pembentukan, jenis, kode_pendaftaran)
+                VALUES (?,?,?,?,?,?)";
+
+            $tanggal = date("Y-m-d H:i:s");
+            $kode = $this->generateKodeGrup();
+
+            $stmt = $this->con->prepare($sql);
+            $stmt->bind_param("ssssss", $username, $nama, $deskripsi, $tanggal, $jenis, $kode);
+            $stmt->execute();
+            if ($stmt) {
+                return $kode;
+            } 
+            else {
+                return false;
+            }
+        }
+
+
+        public function getDosenGrup($username) {
+            $sql = "SELECT * FROM grup WHERE username_pembuat = ?";
+            $stmt = $this->con->prepare($sql);
+            $stmt->bind_param("s", $username);
+            $stmt->execute();
+            return $stmt->get_result();
+        }
 
         public function closeCon() {
         if($this->con){   
