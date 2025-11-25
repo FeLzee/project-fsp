@@ -33,7 +33,9 @@ if (isset($_POST['simpan'])) {
 
 <?php 
 if ($msg):
-    echo "<script>alert($msg);</script>";
+    echo "<script>alert('$msg');
+        window.location = 'home_dosen.php'; 
+        </script>";
 endif; 
 ?>
 
