@@ -212,14 +212,60 @@
             }
         }
 
-
         public function getDosenGrup($username) {
             $sql = "SELECT * FROM grup WHERE username_pembuat = ?";
             $stmt = $this->con->prepare($sql);
             $stmt->bind_param("s", $username);
             $stmt->execute();
-            return $stmt->get_result();
+            $result = $stmt->get_result();
+            return $result;
         }
+
+        public function getGrupById($id) {
+            $sql = "SELECT * FROM grup WHERE idgrup=?";
+            $stmt = $this->con->prepare($sql);
+            $stmt->bind_param("i", $id);
+            $stmt->execute();
+            $result = $stmt->get_result()->fetch_assoc();
+            return $result;
+        }
+
+        public function getMemberByGrup($id) {
+            $sql = "SELECT * FROM member_grup WHERE idgrup=?";
+            $stmt = $this->con->prepare($sql);
+            $stmt->bind_param("i", $id);
+            $stmt->execute();
+            $result = $stmt->get_result();
+            return $result;
+        }
+
+        public function getEventByGrup($id) {
+            $sql = "SELECT * FROM event WHERE idgrup=?";
+            $stmt = $this->con->prepare($sql);
+            $stmt->bind_param("i", $id);
+            $stmt->execute();
+            $result = $stmt->get_result();
+            return $result;
+        }
+
+        public function cariMahasiswa($key) {
+            $key = "%".$key."%";
+            $sql = "SELECT nrp, nama FROM mahasiswa WHERE nama LIKE ? OR nrp LIKE ?";
+            $stmt = $this->con->prepare($sql);
+            $stmt->bind_param("ss", $key, $key);
+            $stmt->execute();
+            $result = $stmt->get_result();
+            return $result;
+        }
+
+        public function tambahMember($grup_id, $uname) {
+            $sql = "INSERT INTO member_grup (idgrup, username) VALUES (?,?)";
+            $stmt = $this->con->prepare($sql);
+            $stmt->bind_param("is", $grup_id, $uname);
+            $result = $stmt->execute();
+            return $result;
+        }
+
 
         public function closeCon() {
         if($this->con){   

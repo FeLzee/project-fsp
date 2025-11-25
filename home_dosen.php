@@ -59,7 +59,7 @@
                 echo "Jenis: " . $row['jenis'] . "<br>";
                 echo "Tanggal: " . $row['tanggal_pembentukan'] . "<br>";
                 echo "Kode: " . $row['kode_pendaftaran'] . "<br><br>";
-                echo "<a class='btn' href='dosen_group_detail.php?id=" . $row['idgrup'] . "'>Detail Grup</a>";
+                echo "<a class='btn' href='detailgrup_dosen.php?id=" . $row['idgrup'] . "'>Detail Grup</a>";
                 echo "</div>";
             }
         }
