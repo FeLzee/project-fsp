@@ -213,9 +213,11 @@
         }
 
         public function getDosenGrup($username) {
-            $sql = "SELECT * FROM grup WHERE username_pembuat = ?";
+            $sql = "SELECT DISTINCT g.* FROM grup g
+                    LEFT JOIN member_grup m ON g.idgrup = m.idgrup
+                    WHERE g.username_pembuat = ? OR m.username = ?";
             $stmt = $this->con->prepare($sql);
-            $stmt->bind_param("s", $username);
+            $stmt->bind_param("ss", $username, $username);
             $stmt->execute();
             $result = $stmt->get_result();
             return $result;
@@ -258,6 +260,17 @@
             return $result;
         }
 
+        public function cariDosen($key) {
+            $key = "%".$key."%";
+            $sql = "SELECT npk, nama FROM dosen WHERE nama LIKE ? OR npk LIKE ?";
+            $stmt = $this->con->prepare($sql);
+            $stmt->bind_param("ss", $key, $key);
+            $stmt->execute();
+            $result = $stmt->get_result();
+            return $result;
+        }
+
+
         public function tambahMember($grup_id, $uname) {
             $sql = "INSERT INTO member_grup (idgrup, username) VALUES (?,?)";
             $stmt = $this->con->prepare($sql);
@@ -265,6 +278,24 @@
             $result = $stmt->execute();
             return $result;
         }
+
+        public function hapusMember($idGrup, $username) {
+            $sql = "DELETE FROM member_grup WHERE idgrup = ? AND username = ?";
+            $stmt = $this->con->prepare($sql);
+            $stmt->bind_param("is", $idGrup, $username);
+            $result = $stmt->execute();
+            return $result;
+        }
+
+        public function cekPembuat($idGrup, $username) {
+            $sql = "SELECT idgrup FROM grup WHERE idgrup = ? AND username_pembuat = ?";
+            $stmt = $this->con->prepare($sql);
+            $stmt->bind_param("is", $idGrup, $username);
+            $stmt->execute();
+            $result = $stmt->get_result();
+            return $result->num_rows > 0;
+        }
+
 
 
         public function closeCon() {

@@ -19,7 +19,10 @@ $members = $obj->getMemberByGrup($id);
 <body>
 
 <h2>Detail Grup: <?= $grup['nama'] ?></h2>
-
+<a href='logout.php' style='padding:2px 4px; background:red;color:white; 
+        text-decoration:none; border:1px solid black;'>LOGOUT</a></td>
+<a href='home_dosen.php' style='padding:2px 4px; background:red;color:white; 
+        text-decoration:none; border:1px solid black;'>BACK TO HOME</a></td>
 <p><b>Deskripsi:</b> <?= $grup['deskripsi'] ?></p>
 <p><b>Jenis:</b> <?= $grup['jenis'] ?></p>
 <p><b>Kode Pendaftaran:</b> <?= $grup['kode_pendaftaran'] ?></p>
@@ -28,36 +31,35 @@ $members = $obj->getMemberByGrup($id);
 
 <hr>
 
-<h3>EVENT</h3>
-<a href="event_add.php?id=<?= $id ?>">Tambah Event</a>
-<br><br>
+<!-- <h3>EVENT</h3>
+<a href="event_add.php?id=< $id ?>">Tambah Event</a>
+<br><br> -->
 
-<table border="1" cellpadding="6">
+<!-- <table border="1" cellpadding="6">
     <tr>
         <th>Judul</th>
         <th>Tanggal</th>
         <th>Aksi</th>
     </tr>
 
-    <?php while ($e = $events->fetch_assoc()): ?>
+    <php while ($e = $events->fetch_assoc()): ?>
         <tr>
-            <td><?= $e['judul'] ?></td>
-            <td><?= $e['tanggal'] ?></td>
+            <td><= $e['judul'] ?></td>
+            <td><= $e['tanggal'] ?></td>
             <td>
-                <a href="event_edit.php?id=<?= $e['id'] ?>">Edit</a> |
-                <a href="event_delete.php?id=<?= $e['id'] ?>&g=<?= $id ?>">Hapus</a>
+                <a href="event_edit.php?id=<= $e['id'] ?>">Edit</a> |
+                <a href="event_delete.php?id=<= $e['id'] ?>&g=<= $id ?>">Hapus</a>
             </td>
         </tr>
-    <?php endwhile; ?>
-</table>
-
-<hr>
+    <php endwhile; ?>
+</table> -->
 
 <h3>ANGGOTA GRUP</h3>
 <table border="1" cellpadding="6">
     <tr>
-        <th>NRP</th>
+        <th>NRP/NPK</th>
         <th>Nama</th>
+        <th>Role</th>
         <th>Aksi</th>
     </tr>
 
@@ -68,20 +70,29 @@ $members = $obj->getMemberByGrup($id);
 
         if (!empty($akun['nrp_mahasiswa'])) {
             $kode  = $akun['nrp_mahasiswa'];
+            $role = "Mahasiswa";
 
             // Ambil nama mahasiswa
             $mhs = $obj->getDataMahasiswa($kode)->fetch_assoc();
             $nama = $mhs['nama'];
         } 
+        else{
+            $kode  = $akun['npk_dosen'];
+            $role = "Dosen";
+
+            // Ambil nama mahasiswa
+            $dsn = $obj->getDataDosen($kode)->fetch_assoc();
+            $nama = $dsn['nama'];
+        }
     ?>
 
         <tr>
             <td><?= $uname ?></td>
             <td><?= $nama ?></td>
-            <td><a href='anggota_hapus.php?id=<?= $m['id'] ?>&g=<?= $id ?>'
-                style=' padding:2px 4px; background:red;color:white;
+            <td><?= $role ?></td>
+            <td><a href='anggota_hapus.php?id=<?= $m['username'] ?>&g=<?= $id ?>' 
+                style=' padding:2px 4px; background:red;color:white; 
                     text-decoration:none; border:1px solid black;'>Kick</a></td>
-        </tr>
     <?php endwhile; ?>
 </table>
 
@@ -90,7 +101,7 @@ $members = $obj->getMemberByGrup($id);
 <h3>Tambah Member</h3>
 <form method="get" action="">
     <input type="hidden" name="id" value="<?= $id ?>">
-    Cari Mahasiswa:
+    Cari Mahasiswa/Dosen:
     <input type="text" name="cari">
     <button type="submit">Cari</button>
 </form>
@@ -100,11 +111,17 @@ $members = $obj->getMemberByGrup($id);
 if (isset($_GET['cari'])):
     $keyword = $_GET['cari'];
 
-    echo "<h4>Hasil Pencarian Mahasiswa</h4>";
+    echo "<h4>Hasil Pencarian Mahasiswa/Dosen</h4>";
     $mhs = $obj->cariMahasiswa($keyword);
+    $dsn = $obj->cariDosen($keyword);
+
     while ($org = $mhs->fetch_assoc()) {
         echo $org['nrp'] . " - " . $org['nama'] .
-            " <a href='anggota_tambah.php?g=$id&nrp=" . $org['nrp'] . "'>[Tambah]</a><br>";
+            " <a href='anggota_mhs_tambah.php?g=$id&nrp=" . $org['nrp'] . "'>[Tambah]</a><br>";
+    }
+    while ($row = $dsn->fetch_assoc()) {
+        echo $row['npk'] . " - " . $row['nama'] .
+            " <a href='anggota_dsn_tambah.php?g=$id&npk=" . $row['npk'] . "'>[Tambah]</a><br>";
     }
 endif;
 ?>
