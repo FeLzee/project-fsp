@@ -307,8 +307,9 @@
             $sql = "DELETE FROM member_grup WHERE idgrup = ? AND username = ?";
             $stmt = $this->con->prepare($sql);
             $stmt->bind_param("is", $idGrup, $username);
-            $result = $stmt->execute();
-            return $result;
+            $stmt->execute();
+            $result = $stmt->affected_rows; 
+            return $result > 0;
         }
 
         public function cekPembuat($idGrup, $username) {

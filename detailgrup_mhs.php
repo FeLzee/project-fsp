@@ -27,7 +27,7 @@ $members = $obj->getMemberByGrup($id);
 <body>
 
 <h2>Detail Grup</h2>
-<a class= 'btn'href='leavegrup.php'>LEAVE GRUP</a></td>
+<a class= 'btn'href='leavegrup.php?id=<?= $id ?>'>LEAVE GRUP</a></td>
 <a class= 'btn' href='home_mhs.php'>BACK TO HOME</a></td>
 <p><b>Deskripsi:</b> <?= $grup['deskripsi'] ?></p>
 <p><b>Jenis:</b> <?= $grup['jenis'] ?></p>
