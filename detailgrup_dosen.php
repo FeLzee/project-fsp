@@ -15,14 +15,20 @@ $members = $obj->getMemberByGrup($id);
 <html>
 <head>
     <title>Detail Grup</title>
+    <style>
+        .btn{
+            padding:2px 4px; 
+            background:red;
+            color:white; 
+            text-decoration:none; border:1px solid black;
+        }
+    </style>
 </head>
 <body>
 
-<h2>Detail Grup: <?= $grup['nama'] ?></h2>
-<a href='logout.php' style='padding:2px 4px; background:red;color:white; 
-        text-decoration:none; border:1px solid black;'>LOGOUT</a></td>
-<a href='home_dosen.php' style='padding:2px 4px; background:red;color:white; 
-        text-decoration:none; border:1px solid black;'>BACK TO HOME</a></td>
+<h2>Detail Grup</h2>
+<a class= 'btn'href='logout.php'>LOGOUT</a></td>
+<a class= 'btn' href='home_dosen.php'>BACK TO HOME</a></td>
 <p><b>Deskripsi:</b> <?= $grup['deskripsi'] ?></p>
 <p><b>Jenis:</b> <?= $grup['jenis'] ?></p>
 <p><b>Kode Pendaftaran:</b> <?= $grup['kode_pendaftaran'] ?></p>
@@ -31,18 +37,18 @@ $members = $obj->getMemberByGrup($id);
 
 <hr>
 
-<!-- <h3>EVENT</h3>
-<a href="event_add.php?id=< $id ?>">Tambah Event</a>
-<br><br> -->
+<h3>EVENT</h3>
+<a class= 'btn' href="event_add.php?id=<?= $id ?>">Tambah Event</a>
+<br><br>
 
-<!-- <table border="1" cellpadding="6">
+<table border="1" cellpadding="6">
     <tr>
         <th>Judul</th>
         <th>Tanggal</th>
         <th>Aksi</th>
     </tr>
 
-    <php while ($e = $events->fetch_assoc()): ?>
+    <?php while ($e = $events->fetch_assoc()): ?>
         <tr>
             <td><= $e['judul'] ?></td>
             <td><= $e['tanggal'] ?></td>
@@ -51,8 +57,9 @@ $members = $obj->getMemberByGrup($id);
                 <a href="event_delete.php?id=<= $e['id'] ?>&g=<= $id ?>">Hapus</a>
             </td>
         </tr>
-    <php endwhile; ?>
-</table> -->
+    <?php endwhile; ?>
+</table>
+<hr>
 
 <h3>ANGGOTA GRUP</h3>
 <table border="1" cellpadding="6">
@@ -90,9 +97,8 @@ $members = $obj->getMemberByGrup($id);
             <td><?= $uname ?></td>
             <td><?= $nama ?></td>
             <td><?= $role ?></td>
-            <td><a href='anggota_hapus.php?id=<?= $m['username'] ?>&g=<?= $id ?>' 
-                style=' padding:2px 4px; background:red;color:white; 
-                    text-decoration:none; border:1px solid black;'>Kick</a></td>
+            <td><a class= 'btn' 
+            href='anggota_hapus.php?id=<?= $m['username'] ?>&g=<?= $id ?>' >Kick</a></td>
     <?php endwhile; ?>
 </table>
 
@@ -104,26 +110,50 @@ $members = $obj->getMemberByGrup($id);
     Cari Mahasiswa/Dosen:
     <input type="text" name="cari">
     <button type="submit">Cari</button>
+    <br><br>
 </form>
 
 <?php
-// BUAT NYARI NRP / NAMA MAHASISWA
-if (isset($_GET['cari'])):
-    $keyword = $_GET['cari'];
+echo "<table border='1' cellpadding='6'>
+        <tr>
+            <th>Kode</th>
+            <th>Nama</th>
+            <th>Role</th>
+            <th>Aksi</th>
+        </tr>";
 
-    echo "<h4>Hasil Pencarian Mahasiswa/Dosen</h4>";
+if (isset($_GET['cari']) && $_GET['cari'] != '') {
+    $keyword = $_GET['cari'];
+    // Ambil data sesuai keyword
     $mhs = $obj->cariMahasiswa($keyword);
     $dsn = $obj->cariDosen($keyword);
+} 
+else {
+    // Ambil semua data
+    $mhs = $obj->getAllDataMahasiswas();
+    $dsn = $obj->getAllDataDosens();
+}
 
-    while ($org = $mhs->fetch_assoc()) {
-        echo $org['nrp'] . " - " . $org['nama'] .
-            " <a href='anggota_mhs_tambah.php?g=$id&nrp=" . $org['nrp'] . "'>[Tambah]</a><br>";
-    }
-    while ($row = $dsn->fetch_assoc()) {
-        echo $row['npk'] . " - " . $row['nama'] .
-            " <a href='anggota_dsn_tambah.php?g=$id&npk=" . $row['npk'] . "'>[Tambah]</a><br>";
-    }
-endif;
+// Tampilkan data mahasiswa
+while ($org = $mhs->fetch_assoc()) {
+    echo "<tr>
+            <td>" . $org['nrp'] . "</td>
+            <td>" . $org['nama'] . "</td>
+            <td>Mahasiswa</td>
+            <td><a href='anggota_mhs_tambah.php?g=$id&nrp=" . $org['nrp'] . "'>[Tambah]</a></td>
+          </tr>";
+}
+
+// Tampilkan data dosen
+while ($row = $dsn->fetch_assoc()) {
+    echo "<tr>
+            <td>" . $row['npk'] . "</td>
+            <td>" . $row['nama'] . "</td>
+            <td>Dosen</td>
+            <td><a href='anggota_dsn_tambah.php?g=$id&npk=" . $row['npk'] . "'>[Tambah]</a></td>
+          </tr>";
+}
+echo "</table";
 ?>
 
 </body>
