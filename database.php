@@ -223,12 +223,36 @@
             return $result;
         }
 
+        public function getMahasiswaGrup($username) {
+            $sql = "SELECT g.idgrup, g.nama FROM grup g
+                    JOIN member_grup m ON g.idgrup = m.idgrup
+                    WHERE m.username = ?";
+            $stmt = $this->con->prepare($sql);
+            $stmt->bind_param("s", $username);
+            $stmt->execute();
+            $result = $stmt->get_result();
+            return $result;
+        }
+
         public function getGrupById($id) {
             $sql = "SELECT * FROM grup WHERE idgrup=?";
             $stmt = $this->con->prepare($sql);
             $stmt->bind_param("i", $id);
             $stmt->execute();
             $result = $stmt->get_result()->fetch_assoc();
+            return $result;
+        }
+
+        public function getGrupByKode($kode) {
+            $sql = "SELECT * FROM grup WHERE kode_pendaftaran = ?";
+            $stmt = $this->con->prepare($sql);
+             if (!$stmt) {
+        die("Prepare failed: " . $this->con->error); // akan kasih tahu kenapa prepare gagal
+    }
+            $stmt->bind_param("s", $kode); 
+            $stmt->execute();
+            $result = $stmt->get_result();
+            $stmt->close();
             return $result;
         }
 
