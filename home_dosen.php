@@ -19,11 +19,14 @@
             padding: 15px;
             margin-top: 15px;
             border-radius: 6px;
-            width: 50%;
+            width: 30%;
+            display: flex; /* flexbox */
+            justify-content: space-between; /* nama grup dikiri, tombol dikanan */
+            align-items: center; /* biar ditengah tengah containernya */
         }
         .btn {
             display: inline-block;
-            background: #0066ff;
+            background: #6a4bd9;
             color: white;
             padding: 10px 14px;
             border-radius: 6px;
@@ -31,7 +34,7 @@
             margin-right: 10px;
         }
         .btn:hover {
-            background: #004ecc;
+            background: #5a3cc5;
         }
     </style>
 </head>
@@ -54,11 +57,7 @@
         if ($grupList && $grupList->num_rows > 0) {
             while ($row = $grupList->fetch_assoc()) {
                 echo "<div class='grup'>";
-                echo "<b>" . $row['nama'] . "</b><br>";
-                echo "Deskripsi: " . $row['deskripsi'] . "<br>";
-                echo "Jenis: " . $row['jenis'] . "<br>";
-                echo "Tanggal: " . $row['tanggal_pembentukan'] . "<br>";
-                echo "Kode: " . $row['kode_pendaftaran'] . "<br><br>";
+                echo "<b>" . $row['nama'] . "</b><br>"; 
                 echo "<a class='btn' href='detailgrup_dosen.php?id=" . $row['idgrup'] . "'>Detail Grup</a>";
                 echo "</div>";
             }
