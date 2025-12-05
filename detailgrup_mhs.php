@@ -39,15 +39,31 @@ $members = $obj->getMemberByGrup($id);
 <h3>EVENT</h3>
 <table border="1" cellpadding="6">
     <tr>
+        <th>Poster</th>
         <th>Judul</th>
         <th>Tanggal</th>
+        <th>Keterangan</th>
+        <th>Jenis</th>
     </tr>
 
-    <?php while ($e = $events->fetch_assoc()): ?>
-        <tr>
-            <td><?= $e['judul'] ?></td>
-            <td><?= $e['tanggal'] ?></td>
-        </tr>
+    <?php while ($e = $events->fetch_assoc()): 
+        $posterPath = "";
+        if (!empty($e['poster_extension'])) {
+            $posterPath = "event/" . $e['idevent'] . "." . $e['poster_extension'];
+        }
+    ?>
+    
+    <tr>
+        <td>
+            <?php if ($posterPath != "" && file_exists($posterPath)): ?>
+                <img src="<?= $posterPath ?>" width="80">
+            <?php endif; ?>
+        </td>
+        <td><?= $e['judul'] ?></td>
+        <td><?= $e['tanggal'] ?></td>
+        <td><?= $e['keterangan'] ?></td>
+        <td><?= $e['jenis'] ?></td>
+    </tr>
     <?php endwhile; ?>
 </table>
 <hr>

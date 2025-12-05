@@ -43,20 +43,38 @@ $members = $obj->getMemberByGrup($id);
 
 <table border="1" cellpadding="6">
     <tr>
+        <th>Poster</th>
         <th>Judul</th>
         <th>Tanggal</th>
+        <th>Keterangan</th>
+        <th>Jenis</th>
         <th>Aksi</th>
     </tr>
 
-    <?php while ($e = $events->fetch_assoc()): ?>
-        <tr>
-            <td><= $e['judul'] ?></td>
-            <td><= $e['tanggal'] ?></td>
-            <td>
-                <a href="event_edit.php?id=<= $e['id'] ?>">Edit</a> |
-                <a href="event_delete.php?id=<= $e['id'] ?>&g=<= $id ?>">Hapus</a>
-            </td>
-        </tr>
+    <?php while ($e = $events->fetch_assoc()): 
+        $posterPath = "";
+        if (!empty($e['poster_extension'])) {
+            $posterPath = "event/" . $e['idevent'] . "." . $e['poster_extension'];
+        }
+    ?>
+        
+    <tr>
+        <td>
+            <?php if ($posterPath != "" && file_exists($posterPath)): ?>
+                <img src="<?= $posterPath ?>" width="80">
+            <?php endif; ?>
+        </td>
+
+        <td><?= $e['judul'] ?></td>
+        <td><?= $e['tanggal'] ?></td>
+        <td><?= $e['keterangan'] ?></td>
+        <td><?= $e['jenis'] ?></td>
+        <td>
+            <a class='btn' href="event_edit.php?id=<?= $e['idevent'] ?>">Edit</a> 
+            <a class='btn' href="event_hapus.php?id=<?= $e['idevent'] ?>&g=<?= $id ?>">Hapus</a>
+        </td>
+
+    </tr>
     <?php endwhile; ?>
 </table>
 <hr>

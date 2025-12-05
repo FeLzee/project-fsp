@@ -321,6 +321,111 @@
             return $result->num_rows > 0;
         }
 
+        public function tambahEvent($idGrup, $judul, $tanggal, $keterangan, $jenis, $poster)
+        {
+            $slug = strtolower(str_replace(" ", "-", $judul));
+
+            // ambil ekstensi poster
+            $ext = null;
+            if ($poster['name'] != "") {
+                $ext = strtolower(pathinfo($poster['name'], PATHINFO_EXTENSION));
+            }
+
+            $sql = "INSERT INTO event (idgrup, judul, `judul-slug`, tanggal, keterangan, jenis, poster_extension)
+                    VALUES (?, ?, ?, ?, ?, ?, ?)";
+
+            $stmt = $this->con->prepare($sql);
+            $stmt->bind_param("issssss", $idGrup, $judul, $slug, $tanggal, 
+                        $keterangan, $jenis, $ext);
+            $result = $stmt->execute();
+            if ($result) {
+                $newId = $stmt->insert_id;
+
+                if ($ext !== null) {
+                    $target = "event/" . $newId . "." . $ext;
+                    move_uploaded_file($poster['tmp_name'], $target);
+                }
+                return true;
+            }
+            return false;
+        }
+
+        public function getEventById($idEvent) {
+            $sql = "SELECT * FROM event WHERE idevent=?";
+            $stmt = $this->con->prepare($sql);
+            $stmt->bind_param("i", $idEvent);
+            $stmt->execute();
+            $result = $stmt->get_result();
+            $row =$result->fetch_assoc();
+            return $row;
+        }
+
+
+        public function editEvent($idEvent, $judul, $tanggal, $keterangan, $jenis, $poster)
+        {
+            $sql1 = "SELECT poster_extension FROM event WHERE idevent=?";
+            $stmt1 = $this->con->prepare($sql1);
+            $stmt1->bind_param("i", $idEvent);
+            $stmt1->execute();
+            $dataLama = $stmt1->get_result()->fetch_assoc();
+
+            $posterLamaExt = $dataLama['poster_extension'];
+            $posterBaruExt = $posterLamaExt;
+
+            // Klo upload poster baru
+            if(!empty($poster['name'])) {
+                $ext = strtolower(pathinfo($poster['name'], PATHINFO_EXTENSION));
+
+                // Cek jpg jpeg png (dpt dari stackoverflow)
+                if(in_array($ext, ['jpg','jpeg','png'])) {
+                    $posterBaruExt = $ext;
+                    $fileBaru = "event/" . $idEvent . "." . $posterBaruExt;
+
+                    if(move_uploaded_file($poster['tmp_name'], $fileBaru)) {
+                        // Hapus file lama jika berbeda
+                        $fileLama = "event/" . $idEvent . "." . $posterLamaExt;
+                        if(file_exists($fileLama) && $fileLama != $fileBaru) {
+                            unlink($fileLama);
+                        }
+                    } 
+                }
+            }
+
+            // UPDATE
+            $sql2 = "UPDATE event SET judul=?, tanggal=?, keterangan=?, jenis=?, poster_extension=? 
+                        WHERE idevent=?";
+            $stmt2 = $this->con->prepare($sql2);
+            $stmt2->bind_param("sssssi", $judul, $tanggal, $keterangan, $jenis, 
+                        $posterBaruExt, $idEvent);
+            $result2 = $stmt2->execute();
+            return $result2;
+        }
+
+        public function hapusEvent($idEvent)
+        {
+            $sql = "SELECT poster_extension FROM event WHERE idevent=?";
+            $stmt = $this->con->prepare($sql);
+            $stmt->bind_param("i", $idEvent);
+            $stmt->execute();
+            $result = $stmt->get_result();
+            $data = $result->fetch_assoc();
+
+            $posterExt = $data['poster_extension']; 
+
+            if (!empty($posterExt)) {
+                $filePath = "event/" . $idEvent . "." . $posterExt;
+
+                if (file_exists($filePath)) {
+                    unlink($filePath);
+                }
+            }
+
+            //HAPUS EVENT
+            $sql2 = "DELETE FROM event WHERE idevent=?";
+            $stmt2 = $this->con->prepare($sql2);
+            $stmt2->bind_param("i", $idEvent);
+            return $stmt2->execute();
+        }
 
 
         public function closeCon() {
