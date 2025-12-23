@@ -212,6 +212,17 @@
             }
         }
 
+        public function getGrupPublikBelumDiikuti($username)
+        {
+            $sql = "SELECT * FROM grup WHERE jenis = 'Publik'
+                    AND idgrup NOT IN (SELECT idgrup FROM member_grup WHERE username=?)";
+            $stmt = $this->con->prepare($sql);
+            $stmt->bind_param("s", $username);
+            $stmt->execute();
+            $result = $stmt->get_result();
+            return $result;
+        }
+
         public function getDosenGrup($username) {
             $sql = "SELECT DISTINCT g.* FROM grup g
                     LEFT JOIN member_grup m ON g.idgrup = m.idgrup

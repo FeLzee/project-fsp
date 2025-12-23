@@ -42,7 +42,8 @@
     <?php
         $username = $_SESSION['user'];
         $obj = new database();
-        $grupList = $obj->getMahasiswaGrup($username);
+        $grupSaya = $obj->getMahasiswaGrup($username);
+        $grupPublik = $obj->getGrupPublikBelumDiikuti($username);
 
         if (isset($_POST['join'])) {
             $kode = $_POST['kode'];
@@ -51,6 +52,14 @@
 
             if ($grup && $grup->num_rows > 0) {
                 $row = $grup->fetch_assoc();
+
+                if ($row['jenis'] != 'Publik') {
+                    echo "<script> alert('Grup bukan publik');
+                                window.location.href = 'home_mhs.php';
+                          </script>";
+                     exit;
+                }
+
                 $idGrup = $row['idgrup'];
 
                 if ($obj->tambahMember($idGrup, $username)) {
@@ -68,6 +77,7 @@
                 echo "<script> alert('Kode pendaftaran tidak valid');
                                 window.location.href = 'home_mhs.php';
                           </script>";
+                exit;
             }
         }
 
@@ -83,9 +93,9 @@
         echo '<button type="submit" name="join">Join</button>';
         echo '</form>';
 
-        echo "<h3>Daftar Grup</h3>";
-        if ($grupList && $grupList->num_rows > 0) {
-            while ($row = $grupList->fetch_assoc()) {
+        echo "<h3>Daftar Grup Saya</h3>";
+        if ($grupSaya && $grupSaya->num_rows > 0) {
+            while ($row = $grupSaya->fetch_assoc()) {
                 echo "<div class='grup'>";
                 echo "<b>" . $row['nama'] . "</b><br>"; 
                 echo "<a class='btn' href='detailgrup_mhs.php?id=" . $row['idgrup'] . "'>Detail Grup</a>";
@@ -93,6 +103,15 @@
             }
         }
 
+        echo "<h3>Daftar Grup Publik</h3>";
+        if ($grupPublik && $grupPublik->num_rows > 0) {
+            while ($row = $grupPublik->fetch_assoc()) {
+                echo "<div class='grup'>";
+                echo "<b>" . $row['nama'] . "</b>";
+                echo "<span> (Publik)</span>";
+                echo "</div>";
+            }
+        } 
     ?>
 </body>
 </html>
