@@ -4,7 +4,6 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Tambah Dosen</title>
-    <script type="text/javascript" src="js/jquery-3.5.1.min.js"></script>
 </head>
 <body>
     <h2>Tambah Dosen</h2>
@@ -21,12 +20,5 @@
         <br>
         <input type="submit" name="submit" value="Simpan">
     </form>
-
-    <!-- <script type="text/javascript">
-        $("#btnTambah").click(function() {
-            var text = '<input type="file" name="foto[]" accept="image/*"><br>';
-            $("#box").append(text);
-        });
-    </script> -->
 </body>
 </html>

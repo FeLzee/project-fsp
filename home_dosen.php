@@ -13,30 +13,7 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Home Dosen</title>
-    <style type="text/css">
-        .grup {
-            background: #f4f4f4;
-            padding: 15px;
-            margin-top: 15px;
-            border-radius: 6px;
-            width: 30%;
-            display: flex; /* flexbox */
-            justify-content: space-between; /* nama grup dikiri, tombol dikanan */
-            align-items: center; /* biar ditengah tengah containernya */
-        }
-        .btn {
-            display: inline-block;
-            background: #6a4bd9;
-            color: white;
-            padding: 10px 14px;
-            border-radius: 6px;
-            text-decoration: none;
-            margin-right: 10px;
-        }
-        .btn:hover {
-            background: #5a3cc5;
-        }
-    </style>
+    <link rel="stylesheet" href="css/home.css">
 </head>
 <body>
     <?php

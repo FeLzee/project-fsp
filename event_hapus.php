@@ -22,6 +22,8 @@ if ($obj->hapusEvent($idEvent)) {
     exit;
 } 
 else {
-    echo "Gagal menghapus event!";
+    echo "<script>
+            alert('Gagal menghapus event!');
+          </script>";
 }
 ?>

@@ -17,26 +17,24 @@ $members = $obj->getMemberByGrup($id);
 <!DOCTYPE html>
 <html>
 <head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Detail Grup</title>
-    <style>
-        .btn{
-            padding:2px 4px; 
-            background:red;
-            color:white; 
-            text-decoration:none; border:1px solid black;
-        }
-    </style>
+    <link rel="stylesheet" href="css/detailgrup.css">
 </head>
 <body>
-
-<h2>Detail Grup</h2>
-<a class= 'btn'href='leavegrup.php?id=<?= $id ?>'>LEAVE GRUP</a></td>
-<a class= 'btn' href='home_mhs.php'>BACK TO HOME</a></td>
-<p><b>Deskripsi:</b> <?= $grup['deskripsi'] ?></p>
-<p><b>Jenis:</b> <?= $grup['jenis'] ?></p>
-<p><b>Kode Pendaftaran:</b> <?= $grup['kode_pendaftaran'] ?></p>
-<p><b>Dibuat oleh:</b> <?= $grup['username_pembuat'] ?></p>
-<p><b>Tanggal Pembentukan:</b> <?= $grup['tanggal_pembentukan'] ?></p>
+<div class="header">
+    <h2>Detail Grup</h2>
+    <a class= 'btn' href='home_mhs.php'>BACK TO HOME</a></td>
+    <a class= 'btn btn-kickclose'href='leavegrup.php?id=<?= $id ?>'>LEAVE GRUP</a></td>
+</div>    
+<div class="info">
+    <p><b>Deskripsi:</b> <?= $grup['deskripsi'] ?></p>
+    <p><b>Jenis:</b> <?= $grup['jenis'] ?></p>
+    <p><b>Kode Pendaftaran:</b> <?= $grup['kode_pendaftaran'] ?></p>
+    <p><b>Dibuat oleh:</b> <?= $grup['username_pembuat'] ?></p>
+    <p><b>Tanggal Pembentukan:</b> <?= $grup['tanggal_pembentukan'] ?></p>
+</div>
 <hr>
 
 <h3>EVENT</h3>
@@ -72,7 +70,7 @@ $members = $obj->getMemberByGrup($id);
 <hr>
 
 <h3>DAFTAR THREAD</h3>
-<a class="btn" href="tambahthread.php?g=<?= $id ?>">+ Tambah Thread</a>
+<a class="btn" href="tambahthread.php?g=<?= $id ?>">Tambah Thread</a>
 <br><br>
 
 <?php 
@@ -93,10 +91,10 @@ while ($t = $dataThread->fetch_assoc()) {
     echo "<td>Thread #{$t['idthread']}</td>";
     echo "<td>{$t['status']}</td>";
     echo "<td>";
-    echo "<a href='chat.php?id={$t['idthread']}'>Buka Chat</a>";
+    echo "<a class='btn' href='chat.php?id={$t['idthread']}'>Buka Chat</a>";
 
     if ($_SESSION['user'] == $t['username_pembuat'] && strtoupper($t['status']) == 'OPEN') {
-        echo " | <a href='close_thread.php?id={$t['idthread']}'
+        echo "<a class='btn btn-kickclose' href='tutupthread.php?id={$t['idthread']}'
                     onclick=\"return confirm('Tutup thread ini?')\">
                     Close
                </a>";
@@ -145,5 +143,6 @@ while ($t = $dataThread->fetch_assoc()) {
             <td><?= $role ?></td>
     <?php endwhile; ?>
 </table>
+<hr>
 </body>
 </html>

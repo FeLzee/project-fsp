@@ -10,6 +10,7 @@ $thr = new thread();
 $resThread = $thr->getThreadById($idThread);
 $thread = $resThread->fetch_assoc();
 
+// INI BIAR TOMBOL BACKNYA BISA BALIK SESUAI DENGAN ROLENYA
 $backUrl = "";
 $role = strtolower($_SESSION['role']); 
 
@@ -18,13 +19,13 @@ if ($role == 'dosen') {
 } else {
     $backUrl = "detailgrup_mhs.php?id=" . $thread['idgrup'];
 }
-
 ?>
 
 <!DOCTYPE html>
 <html lang="id">
 <head>
     <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Chat Thread</title>
     <link rel="stylesheet" href="css/chat.css">
 </head>
@@ -32,24 +33,23 @@ if ($role == 'dosen') {
 
 <div class="header-thread">
     <h2>Thread #<?= $thread['idthread'] ?></h2>
-
     <a class="back" href="<?= $backUrl ?>">← Back</a>
 </div>
-<p>Status: <?= $thread['status'] ?></p>
 <hr>
 
 <!-- CHAT REALTIME MASUK DICHATBOX -->
 <div id="chatBox"></div>
-
 <hr>
 
 <?php 
 if (strtoupper($thread['status']) == 'OPEN') { 
 ?>
     <form id="formChat">
-        <input type="hidden" name="id_thread" value="<?= $idThread ?>">
-        <textarea name="pesan" required></textarea><br>
-        <button type="submit">Kirim</button>
+        <input type="hidden" name="id_thread" value="<?= $idThread ?>"> <!-- chat nyimpen sesuai idthread -->
+        <div class="chat-input">
+            <textarea name="pesan" required placeholder="Tulis pesan..."></textarea>
+            <button type="submit">Kirim</button>
+        </div>
     </form>
 <?php
 } 

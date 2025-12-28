@@ -1,0 +1,33 @@
+ .grup {
+     background: #f4f4f4;
+     padding: 15px;
+     margin-top: 15px;
+     border-radius: 6px;
+     width: 30%;
+     display: flex;
+     justify-content: space-between;/* nama grup dikiri, tombol dikanan */
+     align-items: center; /* biar ditengah tengah containernya */
+ }
+
+ .btn {
+     display: inline-block;
+     background: #6a4bd9;
+     color: white;
+     padding: 10px 14px;
+     border-radius: 6px;
+     text-decoration: none;
+     margin-right: 10px;
+ }
+
+ .btn:hover {
+     background: #5a3cc5;
+ }
+
+ /* MOBILE */
+ @media (max-width: 768px) {
+    .grup {
+        width: 90%;
+        margin-left: auto;
+        margin-right: auto;
+    }
+}

@@ -21,6 +21,5 @@ $thr = new thread();
 // BUAT THREAD LANGSUNG
 $thr->tambahThread($idGrup, $username);
 
-// LANGSUNG MASUK CHAT
-header("Location: chat.php?id=$idthread");
+header("Location: detailgrup_dosen.php?id=$idGrup");
 exit;

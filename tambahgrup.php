@@ -26,8 +26,10 @@ if (isset($_POST['simpan'])) {
 <!DOCTYPE html>
 <html>
 <head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Buat Grup</title>
-    <script type="text/javascript" src="js/jquery-3.5.1.min.js"></script>
+    <link rel="stylesheet" href="css/event.css">
 </head>
 <body>
 
@@ -39,22 +41,34 @@ if ($msg):
 endif; 
 ?>
 
-<h2>Buat Grup Baru</h2>
-<form method="post">
-    Nama Grup: <br>
-    <input type="text" name="nama" required><br><br>
+<div class="header">
+    <h2>Buat Grup Baru</h2>
+    <a href="home_dosen.php" class="btn">← Back</a>
+</div>
 
-    Deskripsi: <br>
-    <textarea name="deskripsi" required></textarea><br><br>
+<div class="container">
+    <form method="post">
+        <div class="form-group">
+            <label>Nama Grup</label>
+            <input type="text" name="nama" required>
+        </div>
 
-    Jenis: <br>
-    <select name="jenis">
-        <option value="Publik">Publik</option>
-        <option value="Privat">Privat</option>
-    </select><br><br>
+        <div class="form-group">
+            <label>Deskripsi</label>
+            <textarea name="deskripsi" required></textarea>
+        </div>
 
-    <button type="submit" name="simpan">Buat Grup</button>
-</form>
+        <div class="form-group">
+            <label>Jenis Grup</label>
+            <select name="jenis" required>
+                <option value="Publik">Publik</option>
+                <option value="Privat">Privat</option>
+            </select>
+        </div>
+
+        <button type="submit" name="simpan" class="btn">Buat Grup</button>
+    </form>
+</div>
 
 </body>
 </html>

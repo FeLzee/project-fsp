@@ -47,15 +47,6 @@ class thread extends koneksi{
         return $result;
     }
 
-    // Hapus thread
-    public function hapusThread($idThread){
-        $sql = "DELETE FROM thread WHERE idthread=?";
-        $stmt = $this->con->prepare($sql);
-        $stmt->bind_param("i", $idThread);
-        $result = $stmt->execute();
-        return $result;
-    }
-
     // Ambil chat secara realltime
     public function getChatRealtime($idThread) {   
         $sql = "SELECT idchat, username_pembuat, isi, tanggal_pembuatan

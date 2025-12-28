@@ -26,6 +26,10 @@ if ($obj->hapusMember($idGrup, $idMember)) {
     exit;
 } 
 else {
-    echo "Gagal kick member!";
+    echo "<script>
+            alert('Gagal kick member!');
+            window.location.href = 'detailgrup_dosen.php?id=$idGrup';
+          </script>";
+    exit;
 }
 ?>

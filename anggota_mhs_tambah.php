@@ -13,5 +13,8 @@ if ($hasil) {
     header("Location: detailgrup_dosen.php?id=" . $grup_id);
 } 
 else {
-    echo "Gagal menambahkan member!";
+    echo "<script>
+            alert('Gagal menambahkan member!');
+            window.location.href = 'detailgrup_dosen.php?id=$grup_id';
+          </script>";
 }

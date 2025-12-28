@@ -28,7 +28,9 @@ if (isset($_POST['submit'])) {
         exit;
     } 
     else {
-        echo "Gagal menambahkan event!";
+        echo "<script>
+            alert('Gagal menambahkan event!');
+          </script>";
     }
 }
 ?>
@@ -37,35 +39,49 @@ if (isset($_POST['submit'])) {
 <html>
 <head>
     <title>Tambah Event</title>
+    <link rel="stylesheet" href="css/event.css">
 </head>
 <body>
 
-<h2>Tambah Event Baru</h2>
+<div class="header">
+    <h2>Tambah Event Baru</h2>
+    <a href="detailgrup_dosen.php?id=<?= $idGrup ?>" class="btn">← Back</a>
+</div>
 
+<div class="container">
 <form method="POST" enctype="multipart/form-data">
 
-    <label>Judul Event</label>
-    <input type="text" name="judul" required><br><br>
+    <div class="form-group">
+        <label>Judul Event</label>
+        <input type="text" name="judul" required>
+    </div>
 
-    <label>Tanggal & Waktu</label>
-    <input type="datetime-local" name="tanggal" required><br><br>
+    <div class="form-group">
+        <label>Tanggal & Waktu</label>
+        <input type="datetime-local" name="tanggal" required>
+    </div>
 
-    <label>Keterangan</label>
-    <textarea name="keterangan"></textarea><br><br>
+    <div class="form-group">
+        <label>Keterangan</label>
+        <textarea name="keterangan"></textarea>
+    </div>
 
-    <label>Jenis Event</label>
-    <select name="jenis" required>
-        <option value="Publik">Publik</option>
-        <option value="Privat">Privat</option>
-    </select><br><br>
+    <div class="form-group">
+        <label>Jenis Event</label>
+        <select name="jenis" required>
+            <option value="Publik">Publik</option>
+            <option value="Privat">Privat</option>
+        </select>
+    </div>
 
-    <label>Poster Event (opsional)</label>
-    <input type="file" name="poster" accept=".jpg,.jpeg,.png"><br>
+    <div class="form-group">
+        <label>Poster Event (opsional)</label>
+        <input type="file" name="poster" accept=".jpg,.jpeg,.png">
+    </div>
 
-    <br>
     <button type="submit" name="submit" class="btn">Simpan</button>
-
 </form>
+</div>
 
 </body>
 </html>
