@@ -70,12 +70,15 @@
                     $_SESSION['user'] = $row['username'];
 
                     if ($row['isadmin'] == 1) {
+                        $_SESSION['role'] = 'ADMIN';
                         header("Location: index.php");
                     }
                     else if ($row['npk_dosen'] != null) {
+                        $_SESSION['role'] = 'DOSEN';
                         header("Location: home_dosen.php");
                     }
                     else {
+                        $_SESSION['role'] = 'MAHASISWA';
                         header("Location: home_mhs.php");
                     }
                 } 

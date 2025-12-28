@@ -1,0 +1,68 @@
+#chatBox {
+    height: 300px;
+    overflow-y: auto;
+    padding: 10px;
+    background: #f0f0f0;
+    border: 1px solid #ccc;
+}
+
+.header-thread {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+.header-thread h2 {
+    margin: 0;
+}
+
+.back {
+    padding: 6px 12px;
+    background: #ddd;
+    color: #000;
+    text-decoration: none;
+    border-radius: 5px;
+    font-size: 14px;
+}
+
+.back:hover {
+    background: #bbb;
+}
+
+.chat {
+    margin-bottom: 10px;
+}
+
+.chat.me {
+    text-align: right;
+}
+
+.chat.other {
+    text-align: left;
+}
+
+.bubble {
+    display: inline-block;
+    padding: 8px 12px;
+    border-radius: 10px;
+    max-width: 70%;
+    word-wrap: break-word;
+}
+
+.me .bubble {
+    background-color: #cce5ff;
+}
+
+.other .bubble {
+    background-color: #d4edda;
+}
+
+.author {
+    font-size: 12px;
+    font-weight: bold;
+}
+
+.time {
+    font-size: 10px;
+    color: gray;
+}

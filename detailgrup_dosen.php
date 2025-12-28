@@ -1,11 +1,14 @@
 <?php
 session_start();
 require_once "database.php";
+require_once "thread.php";
 
 $id = $_GET['id'];
 $obj = new database();
+$thr= new thread();
 
 $grup = $obj->getGrupById($id);
+$dataThread = $thr->getThreadByGroup($id);
 
 $events = $obj->getEventByGrup($id);
 $members = $obj->getMemberByGrup($id);
@@ -76,6 +79,43 @@ $members = $obj->getMemberByGrup($id);
 
     </tr>
     <?php endwhile; ?>
+</table>
+<hr>
+
+<h3>DAFTAR THREAD</h3>
+<a class="btn" href="tambahthread.php?g=<?= $id ?>">+ Tambah Thread</a>
+<br><br>
+
+<?php 
+if ($dataThread->num_rows == 0)
+    echo ("<b><i>Belum ada thread</i></b>");
+else ?>
+
+<table border="1" cellpadding="5" cellspacing="0">
+    <tr>
+        <th>Nama Thread</th>
+        <th>Status</th>
+        <th>Aksi</th>
+    </tr>
+
+<?php
+while ($t = $dataThread->fetch_assoc()) {
+    echo "<tr>";
+    echo "<td>Thread #{$t['idthread']}</td>";
+    echo "<td>{$t['status']}</td>";
+    echo "<td>";
+    echo "<a href='chat.php?id={$t['idthread']}'>Buka Chat</a>";
+
+    if ($_SESSION['user'] == $t['username_pembuat'] && strtoupper($t['status']) == 'OPEN') {
+        echo " | <a href='close_thread.php?id={$t['idthread']}'
+                    onclick=\"return confirm('Tutup thread ini?')\">
+                    Close
+               </a>";
+    }
+    echo "</td>";
+    echo "</tr>";
+}
+?>
 </table>
 <hr>
 

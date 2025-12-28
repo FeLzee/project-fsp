@@ -3,6 +3,12 @@ session_start();
 
 if (!isset($_SESSION['user'])) {
     header("Location: login.php");
+    exit;
+}
+
+if ($_SESSION['role'] != 'admin') {
+    header("Location: login.php");
+    exit;
 }
 ?>
 <!DOCTYPE html>
@@ -19,7 +25,7 @@ if (!isset($_SESSION['user'])) {
         <li><a href="listmahasiswa.php">Data Mahasiswa</a></li>
     </ul>
     <br>
-    <a href="login.php">
+    <a href="logout.php">
         <button type="button">Log Out</button>
     </a>
 </body>
